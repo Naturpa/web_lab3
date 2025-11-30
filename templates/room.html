@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Оформление каюты</h2>
+
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Цвет стен</th>
+                            <th>Эмблема</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="align-middle">
+                                <div class="d-flex align-items-center">
+                                    <div class="color-sample me-3 rounded"
+                                         style="width: 30px; height: 30px; background-color: {% if sex == 'female' %}#ffb6c1{% else %}#87ceeb{% endif %};"></div>
+                                    {{ wall_color }}
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                {% if emblem_file %}
+                                <img src="{{ url_for('emblem', filename=emblem_file) }}"
+                                     alt="Эмблема"
+                                     class="img-fluid"
+                                     style="max-height: 150px;"
+                                     onerror="this.style.display='none'; document.getElementById('no-emblem').style.display='block';">
+                                {% endif %}
+                                <div id="no-emblem" class="alert alert-warning" style="display: none;">
+                                    Эмблема не найдена
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h5>Информация о пассажире:</h5>
+                    <ul class="mb-0">
+                        <li><strong>Пол:</strong> {{ 'Женский' if sex == 'female' else 'Мужской' }}</li>
+                        <li><strong>Возраст:</strong> {{ age }} лет</li>
+                        <li><strong>Категория:</strong> {{ 'Молодой космонавт' if age < 21 else 'Взрослый космонавт' }}</li>
+                    </ul>
+                </div>
+
+                <div class="mt-3 text-center">
+                    <a href="{{ url_for('room', sex='male', age=25) }}" class="btn btn-outline-primary btn-sm me-2">Мужчина 25</a>
+                    <a href="{{ url_for('room', sex='female', age=19) }}" class="btn btn-outline-primary btn-sm me-2">Женщина 19</a>
+                    <a href="{{ url_for('room', sex='male', age=35) }}" class="btn btn-outline-primary btn-sm">Мужчина 35</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

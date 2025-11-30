@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Галерея марсианских ландшафтов</h2>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Carousel -->
+                {% if images %}
+                <div id="marsCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        {% for image in images %}
+                        <button type="button" data-bs-target="#marsCarousel"
+                                data-bs-slide-to="{{ loop.index0 }}"
+                                {% if loop.first %}class="active"{% endif %}></button>
+                        {% endfor %}
+                    </div>
+
+                    <div class="carousel-inner rounded shadow">
+                        {% for image in images %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ image.src }}" class="d-block w-100" alt="{{ image.alt }}"
+                                 style="height: 500px; object-fit: cover;">
+                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                <h5>{{ image.alt }}</h5>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#marsCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#marsCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> В галерее пока нет изображений. Загрузите первое изображение!
+                </div>
+                {% endif %}
+
+                <!-- Форма загрузки -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-upload"></i> Загрузить новое изображение</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Выберите изображение</label>
+                                <input type="file" class="form-control" name="image" accept="image/*" required>
+                                <div class="form-text">Разрешены форматы: PNG, JPG, JPEG, GIF, BMP. Максимальный размер: 16MB</div>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-upload"></i> Загрузить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Миниатюры всех изображений -->
+                {% if images %}
+                <div class="card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="fas fa-images"></i> Все изображения ({{ images|length }})</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for image in images %}
+                            <div class="col-md-3 mb-3">
+                                <div class="card">
+                                    <img src="{{ image.src }}" class="card-img-top" alt="{{ image.alt }}"
+                                         style="height: 150px; object-fit: cover;">
+                                    <div class="card-body text-center">
+                                        <small class="text-muted">{{ image.alt }}</small>
+                                        <form method="POST" action="{{ url_for('delete_image', filename=image.filename) }}"
+                                              class="mt-2" onsubmit="return confirm('Удалить это изображение?')">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i> Удалить
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Список профессий</h2>
+
+                {% if list_type == 'ol' %}
+                    <ol class="list-group list-group-numbered">
+                        {% for prof in professions %}
+                        <li class="list-group-item">{{ prof }}</li>
+                        {% endfor %}
+                    </ol>
+                {% elif list_type == 'ul' %}
+                    <ul class="list-group">
+                        {% for prof in professions %}
+                        <li class="list-group-item">{{ prof }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-danger">
+                        Неверный параметр списка. Используйте 'ol' или 'ul'.
+                    </div>
+                {% endif %}
+
+                <div class="mt-3">
+                    <a href="{{ url_for('list_prof', list_type='ol') }}" class="btn btn-primary me-2">Нумерованный список</a>
+                    <a href="{{ url_for('list_prof', list_type='ul') }}" class="btn btn-secondary">Маркированный список</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

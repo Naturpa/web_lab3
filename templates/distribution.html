@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Размещение</h2>
+
+                <div class="row">
+                    {% for member in crew %}
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-3">
+                                        <img src="{{ url_for('member_photo', filename=member.photo) }}"
+                                             alt="{{ member.first_name }} {{ member.last_name }}"
+                                             class="img-fluid rounded-circle"
+                                             style="width: 80px; height: 80px; object-fit: cover;"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center d-none"
+                                             style="width: 80px; height: 80px;">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-9">
+                                        <h5 class="card-title mb-1">
+                                            {{ member.first_name }} {{ member.last_name }}
+                                        </h5>
+                                        <p class="card-text mb-1">
+                                            <strong class="text-primary">Каюта №{{ loop.index }}</strong>
+                                            {% if loop.first %}
+                                            <span class="badge bg-warning text-dark ms-2">
+                                                <i class="fas fa-crown"></i> капитан корабля
+                                            </span>
+                                            {% endif %}
+                                        </p>
+                                        <small class="text-muted">
+                                            {% for spec in member.specialties %}
+                                                <span class="badge bg-light text-dark me-1">{{ spec }}</span>
+                                            {% endfor %}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

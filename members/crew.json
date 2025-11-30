@@ -1,0 +1,62 @@
+[
+    {
+        "first_name": "Иван",
+        "last_name": "Петров",
+        "photo": "1.jpg",
+        "specialties": ["Пилот", "Инженер"]
+    },
+    {
+        "first_name": "Мария",
+        "last_name": "Сидорова",
+        "photo": "2.jpg",
+        "specialties": ["Врач", "Биолог"]
+    },
+    {
+        "first_name": "Алексей",
+        "last_name": "Козлов",
+        "photo": "3.jpeg",
+        "specialties": ["Инженер-исследователь", "Программист"]
+    },
+    {
+        "first_name": "Елена",
+        "last_name": "Новикова",
+        "photo": "4.jpg",
+        "specialties": ["Геолог", "Химик"]
+    },
+    {
+        "first_name": "Дмитрий",
+        "last_name": "Морозов",
+        "photo": "5.jpg",
+        "specialties": ["Строитель", "Архитектор"]
+    },
+    {
+        "first_name": "Ольга",
+        "last_name": "Волкова",
+        "photo": "6.jpg",
+        "specialties": ["Психолог", "Социолог"]
+    },
+    {
+        "first_name": "Сергей",
+        "last_name": "Павлов",
+        "photo": "7.jpg",
+        "specialties": ["Физик", "Математик"]
+    },
+    {
+        "first_name": "Анна",
+        "last_name": "Лебедева",
+        "photo": "8.png",
+        "specialties": ["Ботаник", "Эколог"]
+    },
+    {
+        "first_name": "Михаил",
+        "last_name": "Соколов",
+        "photo": "9.jpg",
+        "specialties": ["Энергетик", "Электрик"]
+    },
+    {
+        "first_name": "Наталья",
+        "last_name": "Кузнецова",
+        "photo": "10.jpg",
+        "specialties": ["Метеоролог", "Климатолог"]
+    }
+]

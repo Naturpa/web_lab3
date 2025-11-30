@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Добро пожаловать на борт!</h2>
+                <p class="card-text">Выберите раздел для просмотра:</p>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <a href="{{ url_for('list_prof', list_type='ol') }}">Список профессий</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="{{ url_for('distribution') }}">Размещение по каютам</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="{{ url_for('random_member') }}">Случайный член экипажа</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="{{ url_for('room', sex='male', age=25) }}">Оформление каюты</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="{{ url_for('astronaut_selection') }}">Запись добровольцем</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="{{ url_for('galery') }}">Галерея</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
